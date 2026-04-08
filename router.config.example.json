@@ -1,0 +1,112 @@
+{
+	"profiles": [
+		{
+			"id": "cheap",
+			"provider": "openai-compatible",
+			"model": "gpt-5.4",
+			"apiMode": "chat",
+			"supportsTools": true,
+			"costTier": "low",
+			"strengths": [
+				"fast",
+				"simple-api",
+				"crud"
+			]
+		},
+		{
+			"id": "planner",
+			"provider": "openai-compatible",
+			"model": "gpt-5.4",
+			"apiMode": "chat",
+			"supportsTools": true,
+			"costTier": "medium",
+			"strengths": [
+				"reasoning",
+				"auth",
+				"flow"
+			]
+		},
+		{
+			"id": "docs",
+			"provider": "openai-compatible",
+			"model": "gpt-5.4",
+			"apiMode": "chat",
+			"supportsTools": true,
+			"costTier": "medium",
+			"strengths": [
+				"documentation",
+				"contracts",
+				"schemas"
+			]
+		},
+		{
+			"id": "coding",
+			"provider": "openai-compatible",
+			"model": "gpt-5.4",
+			"apiMode": "chat",
+			"supportsTools": true,
+			"costTier": "medium",
+			"strengths": [
+				"code",
+				"refactor",
+				"debug"
+			]
+		},
+		{
+			"id": "triage",
+			"provider": "openai-compatible",
+			"model": "gpt-5.4-mini",
+			"apiMode": "chat",
+			"supportsTools": true,
+			"costTier": "low",
+			"strengths": [
+				"classification",
+				"routing",
+				"fallback"
+			]
+		}
+	],
+	"policy": {
+		"defaultProfileId": "cheap",
+		"taskToProfile": {
+			"bootstrap-planning": "docs",
+			"bootstrap-schema": "coding",
+			"bootstrap-docs": "docs",
+			"runtime-html": "cheap",
+			"runtime-api": "cheap",
+			"runtime-auth": "planner",
+			"runtime-docs-update": "docs",
+			"runtime-schema": "coding",
+			"runtime-triage": "triage"
+		},
+		"escalationChains": {
+			"bootstrap-planning": [
+				"docs",
+				"planner"
+			],
+			"runtime-api": [
+				"cheap",
+				"planner"
+			],
+			"runtime-auth": [
+				"planner",
+				"coding"
+			],
+			"runtime-schema": [
+				"coding",
+				"planner"
+			],
+			"runtime-docs-update": [
+				"docs",
+				"planner"
+			]
+		}
+	},
+	"options": {
+		"cheapModel": "gpt-5.4",
+		"planningModel": "gpt-5.4",
+		"docsModel": "gpt-5.4",
+		"codingModel": "gpt-5.4",
+		"triageModel": "gpt-5.4-mini"
+	}
+}

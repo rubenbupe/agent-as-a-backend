@@ -1,0 +1,32 @@
+{
+	"name": "agent-as-a-backend",
+	"version": "1.0.0",
+	"description": "Turn a natural language prompt into a live web application powered by an LLM agent",
+	"bin": {
+		"agent-as-a-backend": "./bin/agent-as-a-backend.js"
+	},
+	"scripts": {
+		"build": "bun build src/index.ts --outdir=bin --format=cjs --minify",
+		"dev": "bun src/index.ts",
+		"lint": "eslint \"src/**/*.ts\"",
+		"prepublishOnly": "bun run build"
+	},
+	"dependencies": {
+		"bcryptjs": "^2.4.3",
+		"jsonwebtoken": "^9.0.2",
+		"openai": "^4.104.0"
+	},
+	"devDependencies": {
+		"@types/bcryptjs": "^2.4.6",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/node": "^20.17.57",
+		"@typescript-eslint/eslint-plugin": "^7.18.0",
+		"@typescript-eslint/parser": "^7.18.0",
+		"eslint": "^9.38.0",
+		"tsx": "^4.20.6",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=20.0.0"
+	}
+}
